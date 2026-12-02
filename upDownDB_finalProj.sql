@@ -1,6 +1,9 @@
 --FootballTeam database (SQL Server / T-SQL) built from: NFL Data Requirements - NFL Data Dictionary
-
+use Football;
+go
 --Create Database
+drop database if exists FootballTeam;
+go
 if db_id(N'FootballTeam') is null
     create database FootballTeam;
 go
