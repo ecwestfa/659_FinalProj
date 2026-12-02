@@ -10,29 +10,29 @@ use FootballTeam;
 go
 
 --Drop Keys
-if object_id(N'ft_teams', N'U') is not null
+if object_id('ft_teams') is not null
     alter table ft_teams drop constraint if exists fk_ft_teams_cap;
-if object_id(N'ft_teams', N'U') is not null
+if object_id('ft_teams') is not null
     alter table ft_teams drop constraint if exists fk_ft_teams_head_coach;
-if object_id(N'ft_players', N'U') is not null
+if object_id('ft_players') is not null
     alter table ft_players drop constraint if exists fk_ft_players_team;
-if object_id(N'ft_players', N'U') is not null
+if object_id('ft_players') is not null
     alter table ft_players drop constraint if exists fk_ft_players_draft_team;
-if object_id(N'ft_coaches', N'U') is not null
+if object_id('ft_coaches') is not null
     alter table ft_coaches drop constraint if exists fk_ft_coaches_team;
-if object_id(N'ft_games', N'U') is not null
+if object_id('ft_games') is not null
     alter table ft_games drop constraint if exists fk_ft_games_home_team;
-if object_id(N'ft_games', N'U') is not null
+if object_id('ft_games') is not null
     alter table ft_games drop constraint if exists fk_ft_games_away_team;
-if object_id(N'ft_injury_reports', N'U') is not null
+if object_id('ft_injury_reports') is not null
     alter table ft_injury_reports drop constraint if exists fk_ft_injury_reports_player;
-if object_id(N'ft_statistics', N'U') is not null
+if object_id('ft_statistics') is not null
     alter table ft_statistics drop constraint if exists fk_ft_statistics_player;
-if object_id(N'ft_statistics', N'U') is not null
+if object_id('ft_statistics') is not null
     alter table ft_statistics drop constraint if exists fk_ft_statistics_game;
-if object_id(N'ft_team_seasons', N'U') is not null
+if object_id('ft_team_seasons') is not null
     alter table ft_team_seasons drop constraint if exists fk_ft_team_seasons_team;
-if object_id(N'ft_team_seasons', N'U') is not null
+if object_id('ft_team_seasons') is not null
     alter table ft_team_seasons drop constraint if exists fk_ft_team_seasons_season;
 go
 
