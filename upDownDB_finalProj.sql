@@ -114,7 +114,7 @@ create table ft_statistics (
     stat_game_id int not null,
     stat_name varchar(50) not null,
     stat_total decimal(10,2) null,
-    stat_games_played bit not null
+    stat_games_played int not null
 );
 
 create table ft_seasons (
