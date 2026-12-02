@@ -1,4 +1,4 @@
---FootballTeam database (SQL Server / T-SQL) built from: NFL Data Requirements - NFL Data Dictionary
+--FootballTeam database
 use Football;
 go
 --Create Database
