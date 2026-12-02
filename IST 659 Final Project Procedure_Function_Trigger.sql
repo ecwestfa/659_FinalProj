@@ -1,23 +1,6 @@
 use FootballTeam
 
 go
-
-/*
-Procedures:
--- function  f_team_cap_space
-               how much salary cap room a team has for a league year.
-               used by the cap analyst before any signing.
-     procedure p_sign_player_contract
-               the GM signs / re-signs / poaches a player. the signing
-               is blocked if it would put the team over the cap in any
-               league year the contract covers.
-     trigger   t_statistics_participation_check
-               protects the stat data. a stat line is rejected if the
-               player's team did not play in that game, or if the player
-               was on the injury report (out) on game day.
-*/
-
-
 --Sample Data Inserts 
 
 if not exists (select 1 from ft_league_salary_caps where cap_year = 2025)
