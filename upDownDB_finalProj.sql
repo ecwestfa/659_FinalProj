@@ -1,6 +1,4 @@
 --FootballTeam database
-use Football;
-go
 --Create Database
 drop database if exists FootballTeam;
 go
