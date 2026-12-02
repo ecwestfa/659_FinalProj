@@ -2,7 +2,7 @@
 --Create Database
 drop database if exists FootballTeam;
 go
-if db_id(N'FootballTeam') is null
+if db_id('FootballTeam') is null
     create database FootballTeam;
 go
 
