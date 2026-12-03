@@ -1,39 +1,54 @@
 --FootballTeam database
 --Create Database
-drop database if exists FootballTeam;
-go
-if db_id('FootballTeam') is null
-    create database FootballTeam;
-go
+DROP DATABASE IF EXISTS FootballTeam;
+GO
+CREATE DATABASE FootballTeam;
+GO
 
 use FootballTeam;
 go
 
 --Drop Keys
-if object_id('ft_teams') is not null
-    alter table ft_teams drop constraint if exists fk_ft_teams_cap;
-if object_id('ft_teams') is not null
-    alter table ft_teams drop constraint if exists fk_ft_teams_head_coach;
-if object_id('ft_players') is not null
-    alter table ft_players drop constraint if exists fk_ft_players_team;
-if object_id('ft_players') is not null
-    alter table ft_players drop constraint if exists fk_ft_players_draft_team;
-if object_id('ft_coaches') is not null
-    alter table ft_coaches drop constraint if exists fk_ft_coaches_team;
-if object_id('ft_games') is not null
-    alter table ft_games drop constraint if exists fk_ft_games_home_team;
-if object_id('ft_games') is not null
-    alter table ft_games drop constraint if exists fk_ft_games_away_team;
-if object_id('ft_injury_reports') is not null
-    alter table ft_injury_reports drop constraint if exists fk_ft_injury_reports_player;
-if object_id('ft_statistics') is not null
-    alter table ft_statistics drop constraint if exists fk_ft_statistics_player;
-if object_id('ft_statistics') is not null
-    alter table ft_statistics drop constraint if exists fk_ft_statistics_game;
-if object_id('ft_team_seasons') is not null
-    alter table ft_team_seasons drop constraint if exists fk_ft_team_seasons_team;
-if object_id('ft_team_seasons') is not null
-    alter table ft_team_seasons drop constraint if exists fk_ft_team_seasons_season;
+--Foreign Keys
+alter table ft_teams drop constraint if exists fk_ft_teams_cap;
+alter table ft_teams drop constraint if exists fk_ft_teams_head_coach;
+alter table ft_players drop constraint if exists fk_ft_players_team;
+alter table ft_players drop constraint if exists fk_ft_players_draft_team;
+alter table ft_coaches drop constraint if exists fk_ft_coaches_team;
+alter table ft_games drop constraint if exists fk_ft_games_home_team;
+alter table ft_games drop constraint if exists fk_ft_games_away_team;
+alter table ft_injury_reports drop constraint if exists fk_ft_injury_reports_player;
+alter table ft_statistics drop constraint if exists fk_ft_statistics_player;
+alter table ft_statistics drop constraint if exists fk_ft_statistics_game;
+alter table ft_team_seasons drop constraint if exists fk_ft_team_seasons_team;
+alter table ft_team_seasons drop constraint if exists fk_ft_team_seasons_season;
+
+--Check Constraints
+alter table ft_league_salary_caps drop constraint if exists ck_ft_league_salary_caps_amount;
+alter table ft_players drop constraint if exists ck_ft_players_age;
+alter table ft_players drop constraint if exists ck_ft_players_pick_number;
+alter table ft_players drop constraint if exists ck_ft_players_salary;
+alter table ft_players drop constraint if exists ck_ft_players_contract_dates;
+alter table ft_games drop constraint if exists ck_ft_games_different_teams;
+alter table ft_injury_reports drop constraint if exists ck_ft_injury_reports_dates;
+
+--Unique Keys
+alter table ft_league_salary_caps drop constraint if exists uq_ft_league_salary_caps_year;
+alter table ft_teams drop constraint if exists uq_ft_teams_name;
+alter table ft_players drop constraint if exists uq_ft_players_draft_year_pick;
+alter table ft_statistics drop constraint if exists uq_ft_statistics_player_game_stat;
+alter table ft_seasons drop constraint if exists uq_ft_seasons_year;
+
+--Primary Keys
+alter table ft_league_salary_caps drop constraint if exists pk_ft_league_salary_caps;
+alter table ft_teams drop constraint if exists pk_ft_teams;
+alter table ft_players drop constraint if exists pk_ft_players;
+alter table ft_coaches drop constraint if exists pk_ft_coaches;
+alter table ft_games drop constraint if exists pk_ft_games;
+alter table ft_injury_reports drop constraint if exists pk_ft_injury_reports;
+alter table ft_statistics drop constraint if exists pk_ft_statistics;
+alter table ft_seasons drop constraint if exists pk_ft_seasons;
+alter table ft_team_seasons drop constraint if exists pk_ft_team_seasons;
 go
 
 --Drop Tables
@@ -114,7 +129,7 @@ create table ft_statistics (
     stat_game_id int not null,
     stat_name varchar(50) not null,
     stat_total decimal(10,2) null,
-    stat_games_played int not null
+    stat_games_played INT not null
 );
 
 create table ft_seasons (
@@ -215,3 +230,7 @@ alter table ft_team_seasons
     add constraint fk_ft_team_seasons_season foreign key (team_season_season_id)
         references ft_seasons (season_id);
 go
+
+
+-- Insert Data
+
