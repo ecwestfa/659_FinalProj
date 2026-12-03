@@ -233,4 +233,97 @@ go
 
 
 -- Insert Data
+insert into ft_league_salary_caps values (2024, 255400000.00);
+insert into ft_league_salary_caps values (2025, 279200000.00);
+insert into ft_league_salary_caps values (2026, 295000000.00);
 
+insert into ft_seasons values (2024);
+insert into ft_seasons values (2025);
+insert into ft_seasons values (2026);
+
+insert into ft_teams values ('Bills', 'Buffalo', 'Highmark Stadium', 'Terry Pegula', 'Mark Dobson', null, 3);
+insert into ft_teams values ('Harbor Kings', 'Port Haven', 'Kings Stadium', 'Robert Alvarez', 'Susan Whitfield', null, 3);
+insert into ft_teams values ('Summit Wolves', 'Highridge', 'Wolf Den Arena', 'Daniel Pruitt', 'Karen Ostrowski', null, 3);
+insert into ft_teams values ('Desert Storm', 'Red Mesa', 'Storm Dome', 'Teresa Nguyen', 'Brian Calloway', null, 3);
+
+insert into ft_coaches values ('Joe', 'Brady', 'Head Coach', 1);
+insert into ft_coaches values ('Mike', 'McCarthy', 'Head Coach', 2);
+insert into ft_coaches values ('Dan', 'Quinn', 'Head Coach', 3);
+insert into ft_coaches values ('Brian', 'Schottenheimer', 'Head Coach', 4);
+insert into ft_coaches values ('Pete', 'Carmichael', 'Offensive Coordinator', 1);
+insert into ft_coaches values ('Patrick', 'Graham', 'Defensive Coordinator', 2);
+insert into ft_coaches values ('David', 'Blough', 'Offensive Coordinator', 3);
+insert into ft_coaches values ('Christian', 'Parker', 'Offensive Coordinator', 4);
+
+update ft_teams set team_head_coach_id = 1 where team_id = 1;
+update ft_teams set team_head_coach_id = 2 where team_id = 2;
+update ft_teams set team_head_coach_id = 3 where team_id = 3;
+update ft_teams set team_head_coach_id = 4 where team_id = 4;
+
+-- Bills (1)
+insert into ft_players values ('Josh', 'Allen', 'Quarterback', 30, 237.0, 77.0, 1, 2018, 7, 1, 43000000.00, '2021-08-09', '2028-03-15');
+insert into ft_players values ('James', 'Cook', 'Running Back', 27, 190.0, 71.0, 1, 2022, 63, 1, 12000000.00, '2025-08-01', '2029-03-15');
+insert into ft_players values ('Dalton', 'Kincaid', 'Tight End', 27, 240.0, 75.0, 1, 2023, 25, 1, 3500000.00, '2023-07-14', '2028-03-15');
+insert into ft_players values ('Greg', 'Rousseau', 'Defensive End', 27, 266.0, 78.0, 1, 2021, 30, 1, 20000000.00, '2025-09-01', '2029-03-15');
+
+-- Steelers (2)
+insert into ft_players values ('T.J.', 'Watt', 'Linebacker', 32, 252.0, 76.0, 2, 2017, 30, 2, 41000000.00, '2025-07-01', '2028-03-15');
+insert into ft_players values ('Cameron', 'Heyward', 'Defensive Tackle', 37, 295.0, 77.0, 2, 2011, 31, 2, 16000000.00, '2024-07-01', '2027-03-15');
+insert into ft_players values ('Alex', 'Highsmith', 'Linebacker', 29, 242.0, 76.0, 2, 2020, 102, 2, 17000000.00, '2024-10-01', '2029-03-15');
+insert into ft_players values ('Keeanu', 'Benton', 'Defensive Tackle', 25, 309.0, 76.0, 2, 2023, 49, 2, 2000000.00, '2023-07-01', '2027-03-15');
+
+-- Commanders (3)
+insert into ft_players values ('Jayden', 'Daniels', 'Quarterback', 25, 210.0, 76.0, 3, 2024, 2, 3, 9440000.00, '2024-07-01', '2028-03-15');
+insert into ft_players values ('Terry', 'McLaurin', 'Wide Receiver', 31, 210.0, 72.0, 3, 2019, 76, 3, 32000000.00, '2025-08-27', '2029-03-15');
+insert into ft_players values ('Luke', 'McCaffrey', 'Wide Receiver', 25, 198.0, 74.0, 3, 2024, 100, 3, 1250000.00, '2024-07-01', '2028-03-15');
+
+-- Cowboys (4)
+insert into ft_players values ('Dak', 'Prescott', 'Quarterback', 33, 238.0, 74.0, 4, 2016, 135, 4, 60000000.00, '2024-09-07', '2029-03-15');
+insert into ft_players values ('CeeDee', 'Lamb', 'Wide Receiver', 27, 198.0, 74.0, 4, 2020, 17, 4, 34000000.00, '2024-09-05', '2029-03-15');
+insert into ft_players values ('George', 'Pickens', 'Wide Receiver', 25, 200.0, 75.0, 4, 2022, 52, 2, 27200000.00, '2026-03-03', '2027-03-10');
+insert into ft_players values ('Tyler', 'Smith', 'Offensive Tackle', 25, 324.0, 77.0, 4, 2022, 24, 4, 24000000.00, '2025-09-01', '2030-03-15');
+
+-- Real home stadiums: Bills (1), Steelers (2), Commanders (3), Cowboys (4)
+insert into ft_games values ('2026-09-13', 1, 2, 'Highmark Stadium');
+insert into ft_games values ('2026-09-13', 3, 4, 'Northwest Stadium');
+insert into ft_games values ('2026-09-20', 2, 3, 'Acrisure Stadium');
+insert into ft_games values ('2026-09-20', 4, 1, 'AT&T Stadium');
+
+insert into ft_injury_reports values (2, '2026-09-20', '2026-10-18', '4 weeks', 'Broken Wrist');
+insert into ft_injury_reports values (6, '2026-09-13', null, 'Season', 'Torn ACL');
+insert into ft_injury_reports values (4, '2026-09-20', '2026-10-04', '2 weeks', 'Ankle Sprain');
+
+--Game 1: Bills vs Steelers
+insert into ft_statistics values (1, 1, 'Passing Yards', 287.00, 1); -- Josh Allen
+insert into ft_statistics values (1, 1, 'Touchdowns', 2.00, 1); -- Josh Allen
+insert into ft_statistics values (2, 1, 'Rushing Yards', 94.00, 1); -- James Cook
+insert into ft_statistics values (5, 1, 'Sacks', 2.00, 1); -- T.J. Watt
+insert into ft_statistics values (6, 1, 'Tackles', 5.00, 1); -- Cameron Heyward
+
+--Game 2: Commanders vs Cowboys
+insert into ft_statistics values (9, 2, 'Passing Yards', 265.00, 1); -- Jayden Daniels
+insert into ft_statistics values (10, 2, 'Receiving Yards', 108.00, 1);-- Terry McLaurin
+insert into ft_statistics values (12, 2, 'Passing Yards', 301.00, 1); -- Dak Prescott
+insert into ft_statistics values (13, 2, 'Receiving Yards', 124.00, 1);-- CeeDee Lamb
+insert into ft_statistics values (13, 2, 'Touchdowns', 1.00, 1); -- CeeDee Lamb
+--Game 3: Steelers vs Commanders
+insert into ft_statistics values (7, 3, 'Sacks', 1.50, 1); -- Alex Highsmith
+insert into ft_statistics values (8, 3, 'Tackles', 4, 1); -- Keeanu Benton
+insert into ft_statistics values (9, 3, 'Rushing Yards', 41, 1); -- Jayden Daniels
+
+--Game 4: Cowboys vs Bills
+insert into ft_statistics values (13, 4, 'Receiving Yards', 96, 1); -- CeeDee Lamb 
+insert into ft_statistics values (4, 4, 'Sacks', 1, 1); -- Greg Rousseau
+insert into ft_statistics values (1, 4, 'Rushing Yards', 44, 1); -- Josh Allen
+insert into ft_statistics values (14, 2, 'Touchdowns', 3.00, 1); -- George Pickens
+
+-- team seasons: no changes needed
+insert into ft_team_seasons values (1, 2);
+insert into ft_team_seasons values (2, 2);
+insert into ft_team_seasons values (3, 2);
+insert into ft_team_seasons values (4, 2);
+insert into ft_team_seasons values (1, 3);
+insert into ft_team_seasons values (2, 3);
+insert into ft_team_seasons values (3, 3);
+insert into ft_team_seasons values (4, 3);
+go
