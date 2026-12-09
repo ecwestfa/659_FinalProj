@@ -77,7 +77,7 @@ create table ft_teams (
     team_stadium varchar(150) not null,
     team_primary_owner varchar(100) not null,
     team_general_manager varchar(100) not null,
-    team_head_coach_id int null,
+    team_head_coach_id int not null,
     team_cap_id int not null
 );
 
@@ -91,10 +91,10 @@ create table ft_players (
     player_height decimal(5,1) null,
     player_team_id int not null,
     player_draft_year int not null,
-    player_pick_number int not null,
-    player_draft_team_id int not null,
+    player_pick_number int null,
+    player_draft_team_id int null,
     player_salary decimal(15,2) not null,
-    player_contract_sign_date date not null,
+    player_contract_sign_date date null,
     player_contract_expiration_date date not null
 );
 
@@ -103,7 +103,7 @@ create table ft_coaches (
     coach_first_name varchar(50) not null,
     coach_last_name varchar(50) not null,
     coach_role varchar(50) not null,
-    coach_team_id int not null
+    coach_team_id int null
 );
 
 create table ft_games (
@@ -253,7 +253,7 @@ insert into ft_coaches values ('Brian', 'Schottenheimer', 'Head Coach', 4);
 insert into ft_coaches values ('Pete', 'Carmichael', 'Offensive Coordinator', 1);
 insert into ft_coaches values ('Patrick', 'Graham', 'Defensive Coordinator', 2);
 insert into ft_coaches values ('David', 'Blough', 'Offensive Coordinator', 3);
-insert into ft_coaches values ('Christian', 'Parker', 'Offensive Coordinator', 4);
+insert into ft_coaches values ('Chuck', 'Pagano', 'Head Coach', NULL);
 
 update ft_teams set team_head_coach_id = 1 where team_id = 1;
 update ft_teams set team_head_coach_id = 2 where team_id = 2;
@@ -276,6 +276,7 @@ insert into ft_players values ('Keeanu', 'Benton', 'Defensive Tackle', 25, 309.0
 insert into ft_players values ('Jayden', 'Daniels', 'Quarterback', 25, 210.0, 76.0, 3, 2024, 2, 3, 9440000.00, '2024-07-01', '2028-03-15');
 insert into ft_players values ('Terry', 'McLaurin', 'Wide Receiver', 31, 210.0, 72.0, 3, 2019, 76, 3, 32000000.00, '2025-08-27', '2029-03-15');
 insert into ft_players values ('Luke', 'McCaffrey', 'Wide Receiver', 25, 198.0, 74.0, 3, 2024, 100, 3, 1250000.00, '2024-07-01', '2028-03-15');
+insert into ft_players values ('Tress', 'Way', 'Punter', 36, 192.0, 73.0, 3, 2010, null, null, 2000000.00, '2026-07-01', '2027-03-15')
 
 -- Cowboys (4)
 insert into ft_players values ('Dak', 'Prescott', 'Quarterback', 33, 238.0, 74.0, 4, 2016, 135, 4, 60000000.00, '2024-09-07', '2029-03-15');
