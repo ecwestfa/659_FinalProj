@@ -20,16 +20,16 @@
 |  | Follow naming conventions and apply bold formatting correctly. | 2 | Connor | x | Tim/Ethan | x |
 |  | Resolve the multivalued attribute and many-to-many relationship correctly. | 2 | Connor | x | Tim/Ethan | x |
 |  | Follow the formatting taught in class. | 2 | Connor | x | Tim/Ethan | x |
-| **Up/Down SQL Script** (10 pts) | Run the entire script in one go and create all required objects without errors on repeated runs. | 3.3 | Tim | x | Justin/Ethan |  |
-|  | Drop constraints and tables gracefully. | 3.3 | Tim | x | Justin/Ethan |  |
-|  | Insert data correctly without hard-coding primary key values. | 3.3 | Tim | x | Justin/Ethan |  |
-| **Procedure, Function, and Trigger** (8 pts) | Provide a working stored procedure with at least two input parameters and EXEC scripts that demonstrate it. | 2.7 | Justin |  | Tim/Connor |  |
-|  | Provide a working function and scripts that demonstrate it. | 2.7 | Justin |  | Tim/Connor |  |
-|  | Provide a working trigger and scripts that demonstrate it. | 2.7 | Justin |  | Tim/Connor |  |
-| **User Stories** (7 pts) | Describe requirements for enhanced or expanded functionality the application or database could support. | 7 | Ethan |  | Connor/Tim |  |
-| **Team Documentation, Reflections, and Presentation** (10 pts) | Log the team's actions and responsibilities. | 3.3 | Ethan | x | All |  |
-|  | Include a reflection from every team member. | 3.3 | All |  | All |  |
-|  | Submit clean, high-quality materials that follow a logical order. | 3.3 | All |  | All |  |
+| **Up/Down SQL Script** (10 pts) | Run the entire script in one go and create all required objects without errors on repeated runs. | 3.3 | Tim | x | Justin/Ethan | x |
+|  | Drop constraints and tables gracefully. | 3.3 | Tim | x | Justin/Ethan | x |
+|  | Insert data correctly without hard-coding primary key values. | 3.3 | Tim | x | Justin/Ethan | x |
+| **Procedure, Function, and Trigger** (8 pts) | Provide a working stored procedure with at least two input parameters and EXEC scripts that demonstrate it. | 2.7 | Justin | x | Tim/Connor | x |
+|  | Provide a working function and scripts that demonstrate it. | 2.7 | Justin/Ethan | x | Tim/Connor | x |
+|  | Provide a working trigger and scripts that demonstrate it. | 2.7 | Justin/Ethan | x | Tim/Connor | x |
+| **User Stories** (7 pts) | Describe requirements for enhanced or expanded functionality the application or database could support. | 7 | Ethan | x | Connor/Tim | x |
+| **Team Documentation, Reflections, and Presentation** (10 pts) | Log the team's actions and responsibilities. | 3.3 | Ethan | x | All | x |
+|  | Submit clean, high-quality materials that follow a logical order. | 3.3 | All | x | All | x |
+|  | Present and record presentation and create slides. |  | All | x | All | x |
 |  | **Total** | **60** |  |  |  |  |
 
 All parts are reviewed by everyone; parts with a specific name will have a specific person give an in-depth review. We believe this project has been split up evenly based on the difficulty of the project.
