@@ -56,15 +56,15 @@ where not exists (select 1 from ft_games g
                     and g.game_home_team_id = (select team_id from ft_teams where team_name = v.home_team));
 go
 
-/* ---------------------------------------------------------------------
-   1) FUNCTION: f_team_cap_space
+/*
+   1) Function: f_team_cap_space
    purpose: returns a team's remaining cap room for an NFL league year.
             the league year starts March 1, so the 2025 league year runs
             2025-03-01 through 2026-02-28. a contract counts against the
             cap if it is active at any point in that window.
    returns: cap amount - committed salaries, or null if no cap is on
             file for that year.
-   --------------------------------------------------------------------- */
+*/
 drop function if exists dbo.f_team_cap_space;
 go
 
@@ -90,8 +90,8 @@ go
 
 
 
-/* ---------------------------------------------------------------------
-   2) PROCEDURE: p_sign_player_contract
+/*
+   2) Procedure: p_sign_player_contract
    purpose: the GM signs a player to a new contract (re-signing his own
             player or signing a player from another team). the contract
             is checked against the cap for every league year it covers
@@ -101,7 +101,7 @@ go
             deal replaces it.
    inputs:  @player_id, @team_id, @annual_salary, @sign_date,
             @expiration_date
-   --------------------------------------------------------------------- */
+*/
 drop procedure if exists dbo.p_sign_player_contract;
 go
 
@@ -191,8 +191,8 @@ end
 go
 
 
-/* ---------------------------------------------------------------------
-   3) TRIGGER: t_statistics_participation_check
+/*
+   3) Trigger: t_statistics_participation_check
    purpose: keeps stat data clean (like a participation data check).
             rejects any stat row where:
               a) the player's team was neither the home nor away team
@@ -201,7 +201,7 @@ go
    works on multi-row inserts/updates. throwing inside a trigger rolls
    back the whole statement, so no bad rows are saved.
    note: rule a uses the player's current team.
-   --------------------------------------------------------------------- */
+*/
 drop trigger if exists t_statistics_participation_check;
 go
 
@@ -236,12 +236,12 @@ end
 go
 
 
-/* =====================================================================
-   4) DEMO SCRIPTS
-   each failing demo is in its own batch (go) so the rest keep running.
-   ===================================================================== */
+/*
+   4) Demo Scripts
+   each failing demo is in its own batch, so the rest keep running.
+*/
 
-/* ---------------- FUNCTION demos ---------------- */
+/* Function demos */
 
 -- cap space for every team in the 2025 league year
 -- expected: Giants 279,200,000 / Eagles 215,600,000 / Cowboys 185,200,000
@@ -264,7 +264,7 @@ select dbo.f_team_cap_space((select team_id from ft_teams where team_name = 'Eag
 go
 
 
-/* ---------------- PROCEDURE demos ---------------- */
+/* Procedure demos */
 
 -- should work: Eagles re-sign Saquon Barkley at $20.6M per year.
 -- his old $12.6M is credited back, so Eagles cap space goes 215.6M -> 207.6M.
@@ -317,7 +317,7 @@ select team_name, dbo.f_team_cap_space(team_id, 2025) as cap_space_2025
 go
 
 
-/* ---------------- TRIGGER demos ---------------- */
+/* Trigger demos */
 
 -- setup: CeeDee Lamb goes on the injury report (sample injury).
 -- injured 2025-09-08, expected back 2025-09-20.
