@@ -11,11 +11,13 @@ if not exists (select 1 from ft_league_salary_caps where cap_year = 2025)
 insert into ft_teams (team_name, team_city, team_stadium, team_primary_owner, team_general_manager, team_head_coach_id, team_cap_id)
 select v.team_name, v.team_city, v.team_stadium, v.team_primary_owner, v.team_general_manager, null,
        (select cap_id from ft_league_salary_caps where cap_year = 2025)
-from (values
-    ('Eagles',  'Philadelphia', 'Lincoln Financial Field', 'Jeffrey Lurie', 'Howie Roseman'),
-    ('Cowboys', 'Dallas',       'AT&T Stadium',            'Jerry Jones',   'Jerry Jones'),
-    ('Giants',  'New York',     'MetLife Stadium',         'John Mara',     'Joe Schoen')
-) as v (team_name, team_city, team_stadium, team_primary_owner, team_general_manager)
+from (
+    select 'Eagles' as team_name, 'Philadelphia' as team_city, 'Lincoln Financial Field' as team_stadium, 'Jeffrey Lurie' as team_primary_owner, 'Howie Roseman' as team_general_manager
+    union all
+    select 'Cowboys', 'Dallas', 'AT&T Stadium', 'Jerry Jones', 'Jerry Jones'
+    union all
+    select 'Giants', 'New York', 'MetLife Stadium', 'John Mara', 'Joe Schoen'
+) as v
 where not exists (select 1 from ft_teams t where t.team_name = v.team_name);
 
 insert into ft_players (player_first_name, player_last_name, player_position, player_age, player_weight, player_height,
@@ -26,12 +28,15 @@ select v.first_name, v.last_name, v.position, v.age, v.weight, v.height,
        v.draft_year, v.pick_number,
        (select team_id from ft_teams where team_name = v.draft_team_name),
        v.salary, v.sign_date, v.expiration_date
-from (values
-    ('Jalen',  'Hurts',    'QB', 27, 223.0, 73.0, 'Eagles',  2020,  53, 'Eagles',  51000000.00, cast('2024-04-15' as date), cast('2029-02-28' as date)),
-    ('Saquon', 'Barkley',  'RB', 28, 233.0, 72.0, 'Eagles',  2018,   2, 'Giants',  12600000.00, cast('2024-03-14' as date), cast('2027-02-28' as date)),
-    ('CeeDee', 'Lamb',     'WR', 26, 200.0, 74.0, 'Cowboys', 2020,  17, 'Cowboys', 34000000.00, cast('2024-08-26' as date), cast('2029-02-28' as date)),
-    ('Dak',    'Prescott', 'QB', 32, 238.0, 74.0, 'Cowboys', 2016, 135, 'Cowboys', 60000000.00, cast('2024-09-08' as date), cast('2029-02-28' as date))
-) as v (first_name, last_name, position, age, weight, height, team_name, draft_year, pick_number, draft_team_name, salary, sign_date, expiration_date)
+from (
+    select 'Jalen' as first_name, 'Hurts' as last_name, 'QB' as position, 27 as age, 223.0 as weight, 73.0 as height, 'Eagles' as team_name, 2020 as draft_year, 53 as pick_number, 'Eagles' as draft_team_name, 51000000.00 as salary, cast('2024-04-15' as date) as sign_date, cast('2029-02-28' as date) as expiration_date
+    union all
+    select 'Saquon', 'Barkley', 'RB', 28, 233.0, 72.0, 'Eagles', 2018, 2, 'Giants', 12600000.00, cast('2024-03-14' as date), cast('2027-02-28' as date)
+    union all
+    select 'CeeDee', 'Lamb', 'WR', 26, 200.0, 74.0, 'Cowboys', 2020, 17, 'Cowboys', 34000000.00, cast('2024-08-26' as date), cast('2029-02-28' as date)
+    union all
+    select 'Dak', 'Prescott', 'QB', 32, 238.0, 74.0, 'Cowboys', 2016, 135, 'Cowboys', 60000000.00, cast('2024-09-08' as date), cast('2029-02-28' as date)
+) as v
 where not exists (select 1 from ft_players p
                   where p.player_draft_year = v.draft_year and p.player_pick_number = v.pick_number);
 
@@ -41,25 +46,25 @@ select v.game_date,
        (select team_id from ft_teams where team_name = v.home_team),
        (select team_id from ft_teams where team_name = v.away_team),
        v.stadium
-from (values
-    (cast('2025-09-04' as date), 'Eagles',  'Cowboys', 'Lincoln Financial Field'),
-    (cast('2025-09-14' as date), 'Cowboys', 'Giants',  'AT&T Stadium')
-) as v (game_date, home_team, away_team, stadium)
+from (
+    select cast('2025-09-04' as date) as game_date, 'Eagles' as home_team, 'Cowboys' as away_team, 'Lincoln Financial Field' as stadium
+    union all
+    select cast('2025-09-14' as date), 'Cowboys', 'Giants', 'AT&T Stadium'
+) as v
 where not exists (select 1 from ft_games g
                   where g.game_date = v.game_date
                     and g.game_home_team_id = (select team_id from ft_teams where team_name = v.home_team));
 go
 
-/* 
-   1) Function: f_team_cap_space
+/* ---------------------------------------------------------------------
+   1) FUNCTION: f_team_cap_space
    purpose: returns a team's remaining cap room for an NFL league year.
             the league year starts March 1, so the 2025 league year runs
             2025-03-01 through 2026-02-28. a contract counts against the
             cap if it is active at any point in that window.
    returns: cap amount - committed salaries, or null if no cap is on
             file for that year.
-    */
-    
+   --------------------------------------------------------------------- */
 drop function if exists dbo.f_team_cap_space;
 go
 
@@ -77,16 +82,16 @@ as begin
     select @committed = isnull(sum(player_salary), 0)
         from ft_players
         where player_team_id = @team_id
-          and player_contract_sign_date < datefromparts(@cap_year + 1, 3, 1)
-          and player_contract_expiration_date >= datefromparts(@cap_year, 3, 1);
+          and player_contract_sign_date < cast(cast(@cap_year + 1 as varchar(4)) + '-03-01' as date)
+          and player_contract_expiration_date >= cast(cast(@cap_year as varchar(4)) + '-03-01' as date);
     return @cap - @committed;
 end
 go
 
 
 
-/*
-   2) Procedure: p_sign_player_contract
+/* ---------------------------------------------------------------------
+   2) PROCEDURE: p_sign_player_contract
    purpose: the GM signs a player to a new contract (re-signing his own
             player or signing a player from another team). the contract
             is checked against the cap for every league year it covers
@@ -95,9 +100,8 @@ go
    re-signing: the player's old salary is credited back, since the new
             deal replaces it.
    inputs:  @player_id, @team_id, @annual_salary, @sign_date,
-            @expiration_date 
-*/
-    
+            @expiration_date
+   --------------------------------------------------------------------- */
 drop procedure if exists dbo.p_sign_player_contract;
 go
 
@@ -109,50 +113,48 @@ create procedure p_sign_player_contract (
     @expiration_date date
 ) as begin
     begin try
-        declare @msg nvarchar(2048);
+        
         declare @first_league_year int;
         declare @last_league_year int;
         declare @short_year int;
         declare @short_space decimal(15,2);
         -- input checks
-        if not exists (select 1 from ft_players where player_id = @player_id)
-            throw 50101, 'Signing blocked: player not found.', 1;
-        if not exists (select 1 from ft_teams where team_id = @team_id)
-            throw 50102, 'Signing blocked: team not found.', 1;
-        if @annual_salary is null or @annual_salary < 0
-            throw 50103, 'Signing blocked: salary must be zero or more.', 1;
-        if @expiration_date <= @sign_date
-            throw 50104, 'Signing blocked: contract must expire after it is signed.', 1;
+        if not exists (select 1 from ft_players where player_id = @player_id) begin
+            ;throw 50101, 'Signing blocked: player not found.', 1;
+        end
+        if not exists (select 1 from ft_teams where team_id = @team_id) begin
+            ;throw 50102, 'Signing blocked: team not found.', 1;
+        end
+        if @annual_salary is null or @annual_salary < 0 begin
+            ;throw 50103, 'Signing blocked: salary must be zero or more.', 1;
+        end
+        if @sign_date is null or @expiration_date is null or @expiration_date <= @sign_date begin
+            ;throw 50104, 'Signing blocked: contract must expire after it is signed.', 1;
+        end
         -- league years the contract covers (league year starts March 1)
-        set @first_league_year = case when month(@sign_date) >= 3 then year(@sign_date) else year(@sign_date) - 1 end;
-        set @last_league_year  = case when month(@expiration_date) >= 3 then year(@expiration_date) else year(@expiration_date) - 1 end;
+        set @first_league_year = case when cast(substring(cast(@sign_date as varchar(10)), 6, 2) as int) >= 3 then cast(left(cast(@sign_date as varchar(10)), 4) as int) else cast(left(cast(@sign_date as varchar(10)), 4) as int) - 1 end;
+        set @last_league_year  = case when cast(substring(cast(@expiration_date as varchar(10)), 6, 2) as int) >= 3 then cast(left(cast(@expiration_date as varchar(10)), 4) as int) else cast(left(cast(@expiration_date as varchar(10)), 4) as int) - 1 end;
         begin transaction;
             if not exists (select 1 from ft_league_salary_caps where cap_year = @first_league_year) begin
-                set @msg = concat('Signing blocked: no salary cap is on file for the ', @first_league_year, ' league year.');
-                throw 50105, @msg, 1;
+                ;throw 50105, 'Signing blocked: no salary cap is on file for the first league year.', 1;
             end
             -- first covered league year where the team can't afford the deal
             select top 1
                    @short_year  = c.cap_year,
-                   @short_space = dbo.f_team_cap_space(@team_id, c.cap_year) + isnull(cur.old_salary, 0)
+                   @short_space = dbo.f_team_cap_space(@team_id, c.cap_year) + isnull(cur.player_salary, 0)
                 from ft_league_salary_caps c
-                outer apply (
-                    -- credit back the player's current deal if he is re-signing with this team
-                    select p.player_salary as old_salary
-                        from ft_players p
-                        where p.player_id = @player_id
-                          and p.player_team_id = @team_id
-                          and p.player_contract_sign_date < datefromparts(c.cap_year + 1, 3, 1)
-                          and p.player_contract_expiration_date >= datefromparts(c.cap_year, 3, 1)
-                ) as cur
+                left join ft_players cur on cur.player_id = @player_id
+                    and cur.player_team_id = @team_id
+                    and cur.player_contract_sign_date < cast(cast(c.cap_year + 1 as varchar(4)) + '-03-01' as date)
+                    and cur.player_contract_expiration_date >= cast(cast(c.cap_year as varchar(4)) + '-03-01' as date)
                 where c.cap_year between @first_league_year and @last_league_year
-                  and dbo.f_team_cap_space(@team_id, c.cap_year) + isnull(cur.old_salary, 0) < @annual_salary
+                  and dbo.f_team_cap_space(@team_id, c.cap_year) + isnull(cur.player_salary, 0) < @annual_salary
                 order by c.cap_year;
             if @short_year is not null begin
-                set @msg = concat('Signing blocked: this contract puts the team over the ', @short_year,
-                                  ' salary cap. Cap space available: $', format(@short_space, 'N2'),
-                                  '. Salary offered: $', format(@annual_salary, 'N2'), '.');
-                throw 50106, @msg, 1;
+                print 'League year: ' + cast(@short_year as varchar)
+                print 'Cap space available: $' + cast(@short_space as varchar)
+                print 'Salary offered: $' + cast(@annual_salary as varchar);
+                throw 50106, 'Signing blocked: this contract puts the team over the salary cap.', 1;
             end
             -- sign the player
             update ft_players
@@ -162,8 +164,11 @@ create procedure p_sign_player_contract (
                     player_contract_expiration_date = @expiration_date
                 where player_id = @player_id;
 
-            if @@rowcount <> 1
-                throw 50107, 'Signing blocked: error updating the player contract.', 1;
+            if @@rowcount <> 1 begin
+
+                ;throw 50107, 'Signing blocked: error updating the player contract.', 1;
+
+            end
 
         commit;
 
@@ -180,14 +185,14 @@ create procedure p_sign_player_contract (
     end try
     begin catch
         if @@trancount > 0 rollback;
-        throw;
+        ;throw;
     end catch
 end
 go
 
 
-/* 
-   3) Trigger: t_statistics_participation_check
+/* ---------------------------------------------------------------------
+   3) TRIGGER: t_statistics_participation_check
    purpose: keeps stat data clean (like a participation data check).
             rejects any stat row where:
               a) the player's team was neither the home nor away team
@@ -196,8 +201,7 @@ go
    works on multi-row inserts/updates. throwing inside a trigger rolls
    back the whole statement, so no bad rows are saved.
    note: rule a uses the player's current team.
-*/
-        
+   --------------------------------------------------------------------- */
 drop trigger if exists t_statistics_participation_check;
 go
 
@@ -213,8 +217,9 @@ as begin
             join ft_players p on p.player_id = i.stat_player_id
             join ft_games g on g.game_id = i.stat_game_id
             where p.player_team_id not in (g.game_home_team_id, g.game_away_team_id)
-    )
-        throw 50111, 'Stat rejected: the player''s team did not play in this game.', 1;
+    ) begin
+        ;throw 50111, 'Stat rejected: the player''s team did not play in this game.', 1;
+    end
 
     -- b) player can't be on the injury report on game day
     if exists (
@@ -224,18 +229,19 @@ as begin
             join ft_injury_reports r on r.injury_report_player_id = i.stat_player_id
             where r.injury_report_injury_date < g.game_date
               and (r.injury_report_return_date is null or r.injury_report_return_date > g.game_date)
-    )
-        throw 50112, 'Stat rejected: the player was on the injury report for this game.', 1;
+    ) begin
+        ;throw 50112, 'Stat rejected: the player was on the injury report for this game.', 1;
+    end
 end
 go
 
 
-/* 
-   4) Demo Scripts
+/* =====================================================================
+   4) DEMO SCRIPTS
    each failing demo is in its own batch (go) so the rest keep running.
-*/
+   ===================================================================== */
 
-/* Function demos */
+/* ---------------- FUNCTION demos ---------------- */
 
 -- cap space for every team in the 2025 league year
 -- expected: Giants 279,200,000 / Eagles 215,600,000 / Cowboys 185,200,000
@@ -258,7 +264,7 @@ select dbo.f_team_cap_space((select team_id from ft_teams where team_name = 'Eag
 go
 
 
-/* Procedure demos */
+/* ---------------- PROCEDURE demos ---------------- */
 
 -- should work: Eagles re-sign Saquon Barkley at $20.6M per year.
 -- his old $12.6M is credited back, so Eagles cap space goes 215.6M -> 207.6M.
@@ -311,7 +317,7 @@ select team_name, dbo.f_team_cap_space(team_id, 2025) as cap_space_2025
 go
 
 
-/* Trigger demos */
+/* ---------------- TRIGGER demos ---------------- */
 
 -- setup: CeeDee Lamb goes on the injury report (sample injury).
 -- injured 2025-09-08, expected back 2025-09-20.
@@ -329,11 +335,13 @@ go
 -- all three players' teams played, and Lamb wasn't injured yet.
 insert into ft_statistics (stat_player_id, stat_game_id, stat_name, stat_total, stat_games_played)
 select p.player_id, g.game_id, v.stat_name, v.stat_total, 1
-    from (values
-        ('Jalen',  'Hurts',   'Passing Yards',   152.00),
-        ('Saquon', 'Barkley', 'Rushing Yards',    60.00),
-        ('CeeDee', 'Lamb',    'Receiving Yards', 110.00)
-    ) as v (first_name, last_name, stat_name, stat_total)
+    from (
+    select 'Jalen' as first_name, 'Hurts' as last_name, 'Passing Yards' as stat_name, 152.00 as stat_total
+    union all
+    select 'Saquon', 'Barkley', 'Rushing Yards', 60.00
+    union all
+    select 'CeeDee', 'Lamb', 'Receiving Yards', 110.00
+) as v
     join ft_players p on p.player_first_name = v.first_name and p.player_last_name = v.last_name
     join ft_games g on g.game_date = '2025-09-04'
     where not exists (select 1 from ft_statistics s
@@ -360,21 +368,22 @@ go
 -- Dak's row is valid; Hurts' row is not, so neither is saved.
 insert into ft_statistics (stat_player_id, stat_game_id, stat_name, stat_total, stat_games_played)
 select p.player_id, g.game_id, v.stat_name, v.stat_total, 1
-    from (values
-        ('Dak',   'Prescott', 'Passing Yards', 361.00),
-        ('Jalen', 'Hurts',    'Rushing Yards',  40.00)
-    ) as v (first_name, last_name, stat_name, stat_total)
+    from (
+    select 'Dak' as first_name, 'Prescott' as last_name, 'Passing Yards' as stat_name, 361.00 as stat_total
+    union all
+    select 'Jalen', 'Hurts', 'Rushing Yards', 40.00
+) as v
     join ft_players p on p.player_first_name = v.first_name and p.player_last_name = v.last_name
     join ft_games g on g.game_date = '2025-09-14';
 go
 
 -- should error (50111): the trigger also catches updates that move a stat to the wrong game.
-update s
-    set s.stat_game_id = (select game_id from ft_games where game_date = '2025-09-14')
-    from ft_statistics s
-    join ft_players p on p.player_id = s.stat_player_id
+update ft_statistics
+    set stat_game_id = (select game_id from ft_games where game_date = '2025-09-14')
+    from ft_statistics
+    join ft_players p on p.player_id = ft_statistics.stat_player_id
     where p.player_first_name = 'Jalen' and p.player_last_name = 'Hurts'
-      and s.stat_name = 'Passing Yards';
+      and ft_statistics.stat_name = 'Passing Yards';
 go
 
 -- verify: only the three valid stat lines from 2025-09-04 are saved
