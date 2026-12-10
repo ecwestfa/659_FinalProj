@@ -254,7 +254,6 @@ insert into ft_coaches values ('Brian', 'Schottenheimer', 'Head Coach', 4);
 insert into ft_coaches values ('Pete', 'Carmichael', 'Offensive Coordinator', 1);
 insert into ft_coaches values ('Patrick', 'Graham', 'Defensive Coordinator', 2);
 insert into ft_coaches values ('David', 'Blough', 'Offensive Coordinator', 3);
-insert into ft_coaches values ('Chuck', 'Pagano', 'Head Coach', NULL);
 
 update ft_teams set team_head_coach_id = 1 where team_id = 1;
 update ft_teams set team_head_coach_id = 2 where team_id = 2;
