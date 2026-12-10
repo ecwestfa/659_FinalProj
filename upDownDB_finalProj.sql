@@ -64,7 +64,6 @@ drop table if exists ft_league_salary_caps;
 go
 
 --Create Tables
---Create Tables
 create table ft_league_salary_caps (
     cap_id int identity not null,
     cap_year int not null,
@@ -129,8 +128,7 @@ create table ft_statistics (
     stat_player_id int not null,
     stat_game_id int not null,
     stat_name varchar(50) not null,
-    stat_total decimal(10,2) null,
-    stat_games_played INT not null
+    stat_total decimal(10,2) null
 );
 
 create table ft_seasons (
@@ -291,32 +289,32 @@ insert into ft_games values ('2026-09-20', 2, 3, 'Acrisure Stadium');
 insert into ft_games values ('2026-09-20', 4, 1, 'AT&T Stadium');
 
 insert into ft_injury_reports values (2, '2026-09-20', '2026-10-18', '4 weeks', 'Broken Wrist');
-insert into ft_injury_reports values (6, '2026-09-13', null, 'Season', 'Torn ACL');
-insert into ft_injury_reports values (4, '2026-09-20', '2026-10-04', '2 weeks', 'Ankle Sprain');
+insert into ft_injury_reports values (11, '2026-09-13', null, 'Season', 'Torn ACL');
+insert into ft_injury_reports values (7, '2026-09-20', '2026-10-04', '2 weeks', 'Ankle Sprain');
 
 --Game 1: Bills vs Steelers
-insert into ft_statistics values (1, 1, 'Passing Yards', 287.00, 1); -- Josh Allen
-insert into ft_statistics values (1, 1, 'Touchdowns', 2.00, 1); -- Josh Allen
-insert into ft_statistics values (2, 1, 'Rushing Yards', 94.00, 1); -- James Cook
-insert into ft_statistics values (5, 1, 'Sacks', 2.00, 1); -- T.J. Watt
-insert into ft_statistics values (6, 1, 'Tackles', 5.00, 1); -- Cameron Heyward
+insert into ft_statistics values (1, 1, 'Passing Yards', 287.00); -- Josh Allen
+insert into ft_statistics values (1, 1, 'Touchdowns', 2.00); -- Josh Allen
+insert into ft_statistics values (2, 1, 'Rushing Yards', 94.00); -- James Cook
+insert into ft_statistics values (5, 1, 'Sacks', 2.00); -- T.J. Watt
+insert into ft_statistics values (6, 1, 'Tackles', 5.00); -- Cameron Heyward
 
 --Game 2: Commanders vs Cowboys
-insert into ft_statistics values (9, 2, 'Passing Yards', 265.00, 1); -- Jayden Daniels
-insert into ft_statistics values (10, 2, 'Receiving Yards', 108.00, 1);-- Terry McLaurin
-insert into ft_statistics values (13, 2, 'Passing Yards', 301.00, 1); -- Dak Prescott
-insert into ft_statistics values (14, 2, 'Receiving Yards', 124.00, 1);-- CeeDee Lamb
-insert into ft_statistics values (14, 2, 'Touchdowns', 1.00, 1); -- CeeDee Lamb
+insert into ft_statistics values (9, 2, 'Passing Yards', 265.00); -- Jayden Daniels
+insert into ft_statistics values (10, 2, 'Receiving Yards', 108.00);-- Terry McLaurin
+insert into ft_statistics values (13, 2, 'Passing Yards', 301.00); -- Dak Prescott
+insert into ft_statistics values (14, 2, 'Receiving Yards', 124.00);-- CeeDee Lamb
+insert into ft_statistics values (14, 2, 'Touchdowns', 1.00); -- CeeDee Lamb
 --Game 3: Steelers vs Commanders
-insert into ft_statistics values (7, 3, 'Sacks', 1.50, 1); -- Alex Highsmith
-insert into ft_statistics values (8, 3, 'Tackles', 4, 1); -- Keeanu Benton
-insert into ft_statistics values (9, 3, 'Rushing Yards', 41, 1); -- Jayden Daniels
+insert into ft_statistics values (7, 3, 'Sacks', 1.50); -- Alex Highsmith
+insert into ft_statistics values (8, 3, 'Tackles', 4); -- Keeanu Benton
+insert into ft_statistics values (9, 3, 'Rushing Yards', 41); -- Jayden Daniels
 
 --Game 4: Cowboys vs Bills
-insert into ft_statistics values (14, 4, 'Receiving Yards', 96, 1); -- CeeDee Lamb 
-insert into ft_statistics values (4, 4, 'Sacks', 1, 1); -- Greg Rousseau
-insert into ft_statistics values (1, 4, 'Rushing Yards', 44, 1); -- Josh Allen
-insert into ft_statistics values (15, 2, 'Touchdowns', 3.00, 1); -- George Pickens
+insert into ft_statistics values (14, 4, 'Receiving Yards', 96); -- CeeDee Lamb 
+insert into ft_statistics values (4, 4, 'Sacks', 1); -- Greg Rousseau
+insert into ft_statistics values (1, 4, 'Rushing Yards', 44); -- Josh Allen
+insert into ft_statistics values (15, 4, 'Touchdowns', 3.00); -- George Pickens
 
 -- team seasons: no changes needed
 insert into ft_team_seasons values (1, 2);
@@ -327,8 +325,3 @@ insert into ft_team_seasons values (1, 3);
 insert into ft_team_seasons values (2, 3);
 insert into ft_team_seasons values (3, 3);
 insert into ft_team_seasons values (4, 3);
-go
-
-select * from ft_coaches
-select * from ft_players
-select * from ft_injury_reports
