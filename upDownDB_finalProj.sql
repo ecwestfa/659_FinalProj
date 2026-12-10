@@ -64,6 +64,7 @@ drop table if exists ft_league_salary_caps;
 go
 
 --Create Tables
+--Create Tables
 create table ft_league_salary_caps (
     cap_id int identity not null,
     cap_year int not null,
@@ -242,9 +243,9 @@ insert into ft_seasons values (2025);
 insert into ft_seasons values (2026);
 
 insert into ft_teams values ('Bills', 'Buffalo', 'Highmark Stadium', 'Terry Pegula', 'Mark Dobson', null, 3);
-insert into ft_teams values ('Harbor Kings', 'Port Haven', 'Kings Stadium', 'Robert Alvarez', 'Susan Whitfield', null, 3);
-insert into ft_teams values ('Summit Wolves', 'Highridge', 'Wolf Den Arena', 'Daniel Pruitt', 'Karen Ostrowski', null, 3);
-insert into ft_teams values ('Desert Storm', 'Red Mesa', 'Storm Dome', 'Teresa Nguyen', 'Brian Calloway', null, 3);
+insert into ft_teams values ('Cowboys', 'Dallas', 'AT&T Stadium', 'Jerry Jones', 'Jerry Jones', null, 3);
+insert into ft_teams values ('Commanders', 'Washington', 'Northwest Stadium', 'Josh Harris', 'Adam Peters', null, 3);
+insert into ft_teams values ('Steelers', 'Pittsburgh', 'Acrisure Stadium', 'Art Rooney II', 'Omar Khan', null, 3);
 
 insert into ft_coaches values ('Joe', 'Brady', 'Head Coach', 1);
 insert into ft_coaches values ('Mike', 'McCarthy', 'Head Coach', 2);
@@ -260,31 +261,31 @@ update ft_teams set team_head_coach_id = 2 where team_id = 2;
 update ft_teams set team_head_coach_id = 3 where team_id = 3;
 update ft_teams set team_head_coach_id = 4 where team_id = 4;
 
---Bills (1)
+-- Bills (1)
 insert into ft_players values ('Josh', 'Allen', 'Quarterback', 30, 237.0, 77.0, 1, 2018, 7, 1, 43000000.00, '2021-08-09', '2028-03-15');
 insert into ft_players values ('James', 'Cook', 'Running Back', 27, 190.0, 71.0, 1, 2022, 63, 1, 12000000.00, '2025-08-01', '2029-03-15');
 insert into ft_players values ('Dalton', 'Kincaid', 'Tight End', 27, 240.0, 75.0, 1, 2023, 25, 1, 3500000.00, '2023-07-14', '2028-03-15');
 insert into ft_players values ('Greg', 'Rousseau', 'Defensive End', 27, 266.0, 78.0, 1, 2021, 30, 1, 20000000.00, '2025-09-01', '2029-03-15');
 
---Steelers (2)
+-- Steelers (2)
 insert into ft_players values ('T.J.', 'Watt', 'Linebacker', 32, 252.0, 76.0, 2, 2017, 30, 2, 41000000.00, '2025-07-01', '2028-03-15');
 insert into ft_players values ('Cameron', 'Heyward', 'Defensive Tackle', 37, 295.0, 77.0, 2, 2011, 31, 2, 16000000.00, '2024-07-01', '2027-03-15');
 insert into ft_players values ('Alex', 'Highsmith', 'Linebacker', 29, 242.0, 76.0, 2, 2020, 102, 2, 17000000.00, '2024-10-01', '2029-03-15');
 insert into ft_players values ('Keeanu', 'Benton', 'Defensive Tackle', 25, 309.0, 76.0, 2, 2023, 49, 2, 2000000.00, '2023-07-01', '2027-03-15');
 
---Commanders (3)
+-- Commanders (3)
 insert into ft_players values ('Jayden', 'Daniels', 'Quarterback', 25, 210.0, 76.0, 3, 2024, 2, 3, 9440000.00, '2024-07-01', '2028-03-15');
 insert into ft_players values ('Terry', 'McLaurin', 'Wide Receiver', 31, 210.0, 72.0, 3, 2019, 76, 3, 32000000.00, '2025-08-27', '2029-03-15');
 insert into ft_players values ('Luke', 'McCaffrey', 'Wide Receiver', 25, 198.0, 74.0, 3, 2024, 100, 3, 1250000.00, '2024-07-01', '2028-03-15');
 insert into ft_players values ('Tress', 'Way', 'Punter', 36, 192.0, 73.0, 3, 2010, null, null, 2000000.00, '2026-07-01', '2027-03-15');
 
---Cowboys (4)
+-- Cowboys (4)
 insert into ft_players values ('Dak', 'Prescott', 'Quarterback', 33, 238.0, 74.0, 4, 2016, 135, 4, 60000000.00, '2024-09-07', '2029-03-15');
 insert into ft_players values ('CeeDee', 'Lamb', 'Wide Receiver', 27, 198.0, 74.0, 4, 2020, 17, 4, 34000000.00, '2024-09-05', '2029-03-15');
 insert into ft_players values ('George', 'Pickens', 'Wide Receiver', 25, 200.0, 75.0, 4, 2022, 52, 2, 27200000.00, '2026-03-03', '2027-03-10');
 insert into ft_players values ('Tyler', 'Smith', 'Offensive Tackle', 25, 324.0, 77.0, 4, 2022, 24, 4, 24000000.00, '2025-09-01', '2030-03-15');
 
---Real home stadiums: Bills (1), Steelers (2), Commanders (3), Cowboys (4)
+-- Real home stadiums: Bills (1), Steelers (2), Commanders (3), Cowboys (4)
 insert into ft_games values ('2026-09-13', 1, 2, 'Highmark Stadium');
 insert into ft_games values ('2026-09-13', 3, 4, 'Northwest Stadium');
 insert into ft_games values ('2026-09-20', 2, 3, 'Acrisure Stadium');
@@ -329,3 +330,6 @@ insert into ft_team_seasons values (3, 3);
 insert into ft_team_seasons values (4, 3);
 go
 
+select * from ft_coaches
+select * from ft_players
+select * from ft_injury_reports
